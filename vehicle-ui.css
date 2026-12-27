@@ -1,0 +1,62 @@
+/* No panel frame: mounted cockpit faces carry telemetry there; this is a quiet readout. */
+#hud>.vehicle203{
+ position:absolute;inset:0;pointer-events:none;--dial:#f1ddac;--active:#f2b957;
+ color:#f7f1de;text-shadow:0 1px 2px #151914,0 0 4px #111c20,0 1px 6px #182629
+}
+#hud>.vehicle203[data-type="heli"]{--dial:#e3eadb;--active:#c0dcb5}
+#hud>.vehicle203[hidden],.vehicle203 [hidden]{display:none}
+.v203-stack{
+ position:absolute;right:clamp(9px,2vw,28px);bottom:clamp(8px,2.3vh,24px);
+ display:grid;justify-items:end;gap:4px;max-width:45vw;text-align:right;
+ font:600 clamp(11px,1.9vh,14px)/1.08 Barlow,sans-serif;font-variant-numeric:tabular-nums
+}
+.v203-motion{display:flex;align-items:end;justify-content:end;column-gap:clamp(13px,1.65vw,28px)}
+.v203-motion>div{display:grid;gap:.03em;justify-items:end}
+.v203-motion b{font:700 clamp(22px,4.7vh,44px)/.82 "Barlow Condensed",sans-serif;color:var(--dial)}
+.v203-motion small{font-size:.82em;white-space:nowrap;line-height:1.18;color:#ece9da}
+.v203-second b{font-size:clamp(17px,3.7vh,35px)}
+.v203-second{min-width:2.4ch}
+.v203-condition{
+ color:#e9d19d;font-weight:700;font-size:.81em;letter-spacing:.055em;
+ white-space:nowrap;border-right:1px solid currentColor;padding-right:.5em
+}
+.v203-condition[data-warn="yes"]{color:#ffc2a6}
+.v203-startup{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:.84em;color:var(--dial)}
+.v203-startup i{
+ display:inline-block;width:23px;height:2px;box-shadow:0 0 0 1px #101717;
+ background:linear-gradient(90deg,var(--active) var(--power),#56554b var(--power));
+}
+.v203-arm{display:flex;align-items:baseline;gap:.54em;white-space:nowrap;font-size:.88em}
+.v203-arm span{color:#f4eee2}
+.v203-arm b{font-weight:600;color:#d4dbc8}
+.v203-arm[data-wait="yes"] b{color:#ffdb92}
+.v203-hit{font-weight:700;white-space:nowrap;font-size:1.01em;color:#ffe19c}
+.v203-mode{
+ display:flex;align-items:center;gap:.35em;margin-bottom:2px;font-size:.85em;
+ color:#f2eee4;white-space:nowrap
+}
+.v203-mode kbd{
+ font:700 .9em/1.03 Barlow,sans-serif;padding:.1em .24em;border:1px solid #ded6b9a3;
+ color:#fdf3d7;border-radius:2px;background:#141a1860
+}
+.vehicle203[data-type="other"] .v203-stack{bottom:clamp(74px,17vh,114px)}
+/* In cockpit, the physical faces show motion. On very small screens they are backed up here. */
+.vehicle203[data-view="cockpit"] .v203-motion{display:none}
+#hud.vehicle203-ui .br{visibility:hidden}
+#hud.vehicle203-ui .bl{left:clamp(9px,2vw,28px);bottom:clamp(8px,2.3vh,24px);display:grid;gap:.3em}
+#hud.vehicle203-ui .bl canvas{width:min(10rem,20vw,26vh);height:min(10rem,20vw,26vh)}
+#hud.vehicle203-ui .hp{width:min(10rem,20vw)}
+#hud.vehicle203-ui .hp .n{font-size:clamp(16px,2.9vh,27px)}
+#hud.vehicle203-ui .hp .n small{font-size:clamp(9px,1.6vh,13px)}
+@media (max-height:410px),(max-width:650px){
+ .vehicle203[data-view="cockpit"] .v203-motion:not([hidden]){display:flex}
+ .v203-stack{gap:3px}.v203-motion{column-gap:10px}
+ .v203-motion b{font-size:clamp(18px,4.8vh,24px)}.v203-second b{font-size:clamp(15px,4vh,20px)}
+ .v203-motion small{font-size:.78em}
+}
+
+/* Vehicle subtitles sit between the sight and the instrument shelf, not over either. */
+body:has(#hud.vehicle203-ui) #sf18-radio{
+ bottom:32%!important;max-width:min(33rem,64vw)!important;
+ padding:5px 9px!important
+}
